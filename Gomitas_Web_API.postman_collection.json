@@ -1,0 +1,203 @@
+{
+	"info": {
+		"name": "Gomitas Web API",
+		"description": "API para gestión de productos y usuarios - Proyecto Académico",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost/gomitas-web/api",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Usuarios",
+			"item": [
+				{
+					"name": "Registrar Usuario",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre\": \"Juan\",\n    \"apellido\": \"Pérez\",\n    \"email\": \"juan.perez@email.com\",\n    \"password\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/usuarios/registro",
+							"host": ["{{base_url}}"],
+							"path": ["usuarios", "registro"]
+						}
+					}
+				},
+				{
+					"name": "Login Usuario",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"juan.perez@email.com\",\n    \"password\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/usuarios/login",
+							"host": ["{{base_url}}"],
+							"path": ["usuarios", "login"]
+						}
+					}
+				},
+				{
+					"name": "Verificar Sesión",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/usuarios/sesion",
+							"host": ["{{base_url}}"],
+							"path": ["usuarios", "sesion"]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/usuarios/logout",
+							"host": ["{{base_url}}"],
+							"path": ["usuarios", "logout"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Productos",
+			"item": [
+				{
+					"name": "Obtener Todos los Productos",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/productos",
+							"host": ["{{base_url}}"],
+							"path": ["productos"]
+						}
+					}
+				},
+				{
+					"name": "Crear Producto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre_producto\": \"Gomitas Picantes\",\n    \"descripcion\": \"Gomitas con chile y limón\",\n    \"precio\": 35.00,\n    \"id_proveedor\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/productos",
+							"host": ["{{base_url}}"],
+							"path": ["productos"]
+						}
+					}
+				},
+				{
+					"name": "Obtener Producto por ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/productos/1",
+							"host": ["{{base_url}}"],
+							"path": ["productos", "1"]
+						}
+					}
+				},
+				{
+					"name": "Actualizar Producto",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre_producto\": \"Gomitas Premium\",\n    \"descripcion\": \"Gomitas premium con sabores naturales\",\n    \"precio\": 45.00,\n    \"id_proveedor\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/productos/1",
+							"host": ["{{base_url}}"],
+							"path": ["productos", "1"]
+						}
+					}
+				},
+				{
+					"name": "Eliminar Producto",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{base_url}}/productos/1",
+							"host": ["{{base_url}}"],
+							"path": ["productos", "1"]
+						}
+					}
+				},
+				{
+					"name": "Buscar Productos",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/productos?q=gomitas",
+							"host": ["{{base_url}}"],
+							"path": ["productos"],
+							"query": [
+								{
+									"key": "q",
+									"value": "gomitas"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Filtrar por Precio",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/productos?precio_min=20&precio_max=40",
+							"host": ["{{base_url}}"],
+							"path": ["productos"],
+							"query": [
+								{
+									"key": "precio_min",
+									"value": "20"
+								},
+								{
+									"key": "precio_max",
+									"value": "40"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}
